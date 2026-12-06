@@ -1091,13 +1091,11 @@ Item {
       required property var modelData
 
       screen: modelData
-      visible: !remapGuard.remapping
       anchors { top: true; bottom: true; left: true; right: true }
 
-      ScreenMoveRemap {
-        id: remapGuard
-        window: panel
-      }
+      // Omarchy 4.6 removed the shell's ScreenMoveRemap component (its own
+      // background plugin no longer uses it), so referencing it made this
+      // whole plugin fail to load and left the desktop with no wallpaper.
       color: "transparent"
       // Keep render updates enabled. The background layer has been observed to
       // lose its committed buffer while parked with updatesEnabled=false,
